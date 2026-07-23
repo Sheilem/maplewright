@@ -1,0 +1,5 @@
+[package]
+name = "physics"
+version = "0.1.0"
+edition = "2021"
+description = "v83 movement physics (ground-truth-confirmed constants + fixed-step stepper)"

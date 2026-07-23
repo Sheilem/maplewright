@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>maple-engine</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0e0f13;
+      color: #cdd2da;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.5px; color: #9aa2b1; margin: 0; }
+    canvas {
+      image-rendering: pixelated;
+      /* MapleStory draws its own pointer, so hide the system one over the game. */
+      cursor: none;
+      background: #000;
+      border-radius: 6px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      max-width: 100%;
+      height: auto;
+    }
+    .hint { font-size: 13px; color: #6b7280; }
+    kbd {
+      background: #1c2027; border: 1px solid #2b313b; border-bottom-width: 2px;
+      border-radius: 4px; padding: 1px 6px; font-size: 12px; color: #aeb6c2;
+    }
+  </style>
+</head>
+<body>
+  <h1>maple-engine - v83 in the browser</h1>
+  <canvas id="screen" width="1024" height="768" tabindex="0"></canvas>
+  <div class="hint">
+    <strong>Login:</strong> type <kbd>admin</kbd>, <kbd>Tab</kbd>, <kbd>admin</kbd>, <kbd>Enter</kbd>
+    &nbsp;&middot;&nbsp;
+    <strong>Then:</strong> pick a channel, click <em>Enter Channel</em>, click your character, then <em>Start</em>
+    &nbsp;&middot;&nbsp;
+    <strong>In game:</strong> <kbd>&larr;</kbd> <kbd>&rarr;</kbd> walk,
+    <kbd>Alt</kbd>/<kbd>Space</kbd> jump, <kbd>&darr;</kbd>+<kbd>Alt</kbd> down-jump
+  </div>
+  <script type="module">
+    // Cache-bust both the JS and the wasm on every load. On localhost this re-fetches the ~13 MB
+    // bundle each time, which is the right trade in development: a rebuilt client must never be
+    // masked by a browser holding an old copy, which is exactly the "it looks the same / worse"
+    // trap. Drop the query once the build stamps its own version.
+    const v = Date.now();
+    const { default: init } = await import(`./pkg/web.js?v=${v}`);
+    init({ module_or_path: `./pkg/web_bg.wasm?v=${v}` }).catch(console.error);
+  </script>
+</body>
+</html>

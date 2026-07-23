@@ -1,0 +1,9 @@
+[package]
+name = "assetd"
+version = "0.1.0"
+edition = "2021"
+description = "Static file + character asset server: renders v83 paper-doll looks on demand from Character.wz"
+
+[dependencies]
+wz = { path = "../wz" }
+png = "0.17"

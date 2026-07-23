@@ -1,0 +1,12 @@
+[package]
+name = "d3dhook"
+version = "0.1.0"
+edition = "2021"
+description = "Injected DLL that logs the v83 client's own Direct3D 8 draw list, to recover exact UI coordinates"
+
+[lib]
+name = "d3dhook_v2"
+crate-type = ["cdylib"]
+
+[profile.release]
+panic = "abort"

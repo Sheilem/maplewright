@@ -1,0 +1,10 @@
+# maple-engine - from-scratch, HD, browser-native v83 MapleStory client (Rust + wgpu).
+# Track 2 (the life-project). Greenfield: owes nothing to prior clients.
+[workspace]
+resolver = "2"
+members = ["crates/wz", "crates/physics", "crates/client", "crates/net", "crates/wsproxy", "crates/assetd", "crates/web", "crates/render"]
+# `d3dhook` is a 32-bit DLL injected into the real client; excluded from the workspace so a
+# plain `cargo build` never tries to build it for the host target.
+exclude = ["crates/d3dhook"]
+# `web` only builds for wasm32; keep it out of default (native) builds so `cargo build` works.
+default-members = ["crates/wz", "crates/physics", "crates/client", "crates/net", "crates/wsproxy", "crates/assetd", "crates/render"]

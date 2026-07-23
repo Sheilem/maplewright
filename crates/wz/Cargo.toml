@@ -1,0 +1,11 @@
+[package]
+name = "wz"
+version = "0.1.0"
+edition = "2021"
+description = "WZ archive reader (offline asset pipeline input for maple-engine)"
+
+[dependencies]
+aes = "0.8"      # WZ string/canvas keystream (AES-256 chained ECB)
+flate2 = "1"     # zlib inflate for canvas pixel data
+png = "0.17"     # write decoded canvases out as PNG
+physics = { path = "../physics" }  # drive a character on a rendered map (wzmap WZMAP_PLAY)

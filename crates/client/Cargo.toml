@@ -1,0 +1,22 @@
+[package]
+name = "client"
+version = "0.1.0"
+edition = "2021"
+description = "Live playable client: map + parallax backgrounds + a physics-driven character"
+
+[lib]
+name = "client"
+path = "src/lib.rs"
+
+[[bin]]
+name = "client"
+path = "src/main.rs"
+
+[dependencies]
+physics = { path = "../physics" }
+net = { path = "../net" }   # protocol types; the TCP transport inside is native-only
+png = "0.17"
+
+# The native window backend is desktop-only; wasm shells drive the same `Game` via canvas.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+minifb = "0.27"

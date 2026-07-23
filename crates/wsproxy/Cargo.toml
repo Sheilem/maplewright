@@ -1,0 +1,21 @@
+[package]
+name = "wsproxy"
+version = "0.1.0"
+edition = "2021"
+description = "WebSocket <-> TCP bridge so the browser client can speak the v83 protocol"
+
+[dependencies]
+tungstenite = "0.24"
+net = { path = "../net" }
+
+[[bin]]
+name = "wsproxy"
+path = "src/main.rs"
+
+[[bin]]
+name = "wsprobe"
+path = "src/bin/wsprobe.rs"
+
+[[bin]]
+name = "tcprelay"
+path = "src/bin/tcprelay.rs"

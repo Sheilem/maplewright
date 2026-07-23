@@ -1,0 +1,71 @@
+# Capture every in-game window the keyboard can reach.
+#
+# Each window gets three things: the frames of it opening (so the open animation and its timing
+# are on record), a still of it open, and then it is closed again so the next capture starts from
+# a clean HUD.
+#
+# Run this while standing in a map, after `login.txt` has got as far as the game.
+
+find 1997.exe
+focus
+wait 1500
+
+shot hud
+cap hud 200
+wait 3000
+
+cap w_items 200
+key i
+wait 2500
+shot w_items
+key i
+wait 1500
+
+cap w_equip 200
+key e
+wait 2500
+shot w_equip
+key e
+wait 1500
+
+cap w_stat 200
+key s
+wait 2500
+shot w_stat
+key s
+wait 1500
+
+cap w_skill 200
+key k
+wait 2500
+shot w_skill
+key k
+wait 1500
+
+cap w_quest 200
+key q
+wait 2500
+shot w_quest
+key q
+wait 1500
+
+cap w_worldmap 200
+key w
+wait 2500
+shot w_worldmap
+key w
+wait 1500
+
+cap w_keyconfig 200
+key 112
+wait 2500
+shot w_keyconfig
+key 112
+wait 1500
+
+cap w_menu 200
+key escape
+wait 2500
+shot w_menu
+key escape
+wait 1500

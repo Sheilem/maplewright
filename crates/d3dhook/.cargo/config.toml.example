@@ -1,0 +1,29 @@
+# Toolchain for building the 32-bit `d3dhook` DLL and its tools.
+#
+# The MapleStory client is a 32-bit process, so anything injected into it must be 32-bit too.
+# Rustup ships only a 64-bit MinGW linker, so you need a full i686 MinGW-w64 with the **DWARF**
+# exception model - that is what Rust's `i686-pc-windows-gnu` std expects.
+#
+#   - winlibs "i686-posix-dwarf" works: https://github.com/brechtsanders/winlibs_mingw/releases
+#   - w64devkit does NOT work - it ships no `libgcc_eh`, so linking fails on `_Unwind_Resume`.
+#
+# Setup:
+#   1. Download and extract a winlibs i686 (dwarf) build.
+#   2. Copy this file to `config.toml` (which is gitignored).
+#   3. Replace every <MINGW32> below with the path to the extracted `mingw32` directory,
+#      e.g. C:\\tools\\winlibs\\mingw32
+#   4. Adjust the gcc version (16.1.0) to match your download if different.
+#
+# Then: cargo build -p d3dhook --release --target i686-pc-windows-gnu
+
+[target.i686-pc-windows-gnu]
+linker = "<MINGW32>\\bin\\i686-w64-mingw32-gcc.exe"
+rustflags = [
+  "-C", "link-arg=-B<MINGW32>\\bin",
+  "-C", "link-arg=-B<MINGW32>\\lib",
+  "-C", "link-arg=-B<MINGW32>\\i686-w64-mingw32\\lib",
+  "-C", "link-arg=-B<MINGW32>\\lib\\gcc\\i686-w64-mingw32\\16.1.0",
+  "-C", "link-arg=-L<MINGW32>\\lib",
+  "-C", "link-arg=-L<MINGW32>\\i686-w64-mingw32\\lib",
+  "-C", "link-arg=-L<MINGW32>\\lib\\gcc\\i686-w64-mingw32\\16.1.0",
+]

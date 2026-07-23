@@ -1,0 +1,12 @@
+[package]
+name = "net"
+version = "0.1.0"
+edition = "2021"
+description = "v83 network layer: packet crypto (AES-OFB + Shanda), IV evolution, framing"
+
+[dependencies]
+aes = "0.8" # same AES-256 primitive the WZ keystream uses
+
+[[bin]]
+name = "netvalidate"
+path = "src/bin/netvalidate.rs"

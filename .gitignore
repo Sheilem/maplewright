@@ -1,0 +1,49 @@
+# Build output
+/target
+**/target
+
+# --- Bring your own content ---------------------------------------------------
+# Maplewright ships NO MapleStory art, audio, or data. Everything below is generated locally from
+# WZ files you supply and must never be committed. See docs/ASSETS.md.
+/crates/web/assets/
+/crates/web/dist/pkg/
+/crates/web/dist/maps/
+/.cache/
+**/.cache/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.wasm
+*.mp3
+*.ogg
+*.wav
+*.wz
+
+# D3D8 capture output (contains client textures - do not publish).
+/_d3dcap/
+
+# Third-party binaries fetched during setup (wasm-bindgen, MinGW, etc.).
+/tools/
+
+# Machine-specific 32-bit toolchain config for the hook. Copy the .example and edit the path.
+/crates/d3dhook/.cargo/config.toml
+
+# Local working notes (kept on disk, never published).
+/DEVLOG.md
+/roadmap.html
+/docs/ui-coordinates-plan.md
+/scratchpad/
+
+# Tooling / OS / editors
+/.claude/
+CLAUDE.md
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Cargo.lock IS committed: Maplewright is an application, so builds should be reproducible.

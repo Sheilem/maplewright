@@ -1,0 +1,27 @@
+# Capture the login screen, then the walk into world select.
+#
+# The waits are generous because the client spends the better part of half a minute reading its
+# WZ files before it draws anything, and a capture fired too early records the loading screen.
+
+find 1997.exe
+focus
+wait 32000
+
+# Five seconds of the idle login screen: the clouds, the flag and the pig all animate, so this is
+# also the timing reference for them.
+cap login 300
+wait 6000
+
+# The ID field has focus when the screen appears.
+text admin
+key tab
+text admin
+wait 400
+
+# Arm before pressing enter so the whole transition into world select is on record.
+cap tologin 500
+key enter
+wait 9000
+
+cap world 300
+wait 6000

@@ -1,0 +1,19 @@
+[package]
+name = "render"
+version = "0.1.0"
+edition = "2021"
+description = "GPU sprite renderer (wgpu): the same draw list runs on a native window and on WebGPU/WebGL2 in the browser"
+
+[dependencies]
+wgpu = { version = "22", default-features = false, features = ["wgsl", "dx12", "webgl"] }
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "0.3"
+raw-window-handle = "0.6"
+png = "0.17"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+winit = "0.29"
+
+[[bin]]
+name = "rendertest"
+path = "src/bin/rendertest.rs"
